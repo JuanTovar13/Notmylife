@@ -1,5 +1,5 @@
-import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import FallbackImage from '../../components/FallbackImage'
 import {
   articles,
   mostRead,
@@ -10,21 +10,10 @@ import {
 import './NewsArchive.css'
 
 // Imagen del artículo: si el archivo aún no está en /public/images, placeholder.
-function ArticleImage({ image }: { image: ArticleImageData }) {
-  const [missing, setMissing] = useState(false)
+function ArticleImage({ image, inline = false }: { image: ArticleImageData; inline?: boolean }) {
   return (
-    <figure className="nx-figure">
-      {missing ? (
-        <div className="nx-figure__ph">
-          <span>Imagen pendiente · {image.file}</span>
-        </div>
-      ) : (
-        <img
-          src={`/images/${encodeURIComponent(image.file)}`}
-          alt={image.caption}
-          onError={() => setMissing(true)}
-        />
-      )}
+    <figure className={`nx-figure${inline ? ' nx-figure--inline' : ''}`}>
+      <FallbackImage key={image.file} file={image.file} alt={image.caption} placeholderClassName="nx-figure__ph" />
       <figcaption>{image.caption}</figcaption>
     </figure>
   )
@@ -40,19 +29,19 @@ function Article({ article }: { article: ArticleData }) {
         {article.author} · {article.date}
       </p>
 
-      <ArticleImage key={article.id} image={article.image} />
+      <ArticleImage image={article.image} />
 
       <div className="nx-article__body">
-        {article.body.map((block, i) =>
-          typeof block === 'string' ? (
-            <p key={i}>{block}</p>
-          ) : (
+        {article.body.map((block, i) => {
+          if (typeof block === 'string') return <p key={i}>{block}</p>
+          if ('image' in block) return <ArticleImage key={block.image.file} image={block.image} inline />
+          return (
             <blockquote key={i}>
               <p>"{block.quote}"</p>
               <cite>— {block.by}</cite>
             </blockquote>
-          ),
-        )}
+          )
+        })}
       </div>
 
       <dl className="nx-facts">

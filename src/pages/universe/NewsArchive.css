@@ -371,3 +371,39 @@
     border-top: 1px solid var(--nx-rule);
   }
 }
+
+/* Imagen secundaria dentro del texto: un cuarto del ancho, flotando a la derecha. */
+.nx-figure--inline {
+  float: right;
+  width: 25%;
+  margin: 0.35rem 0 1rem 1.5rem;
+}
+
+.nx-figure--inline img,
+.nx-figure--inline .nx-figure__ph {
+  aspect-ratio: 4 / 5;
+}
+
+.nx-figure--inline .nx-figure__ph {
+  padding: 0.5rem;
+  font-size: 11px;
+  text-align: center;
+}
+
+.nx-figure--inline figcaption {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* El recuadro de datos no se mete al lado de la imagen flotante. */
+.nx-facts {
+  clear: both;
+}
+
+@media (max-width: 520px) {
+  .nx-figure--inline {
+    width: 40%;
+    margin-left: 1rem;
+  }
+}

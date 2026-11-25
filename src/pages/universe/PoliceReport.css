@@ -43,6 +43,9 @@
     0 30px 60px -20px rgba(0, 0, 0, 0.8),
     0 0 0 1px rgba(0, 0, 0, 0.3);
   transform: rotate(-0.3deg);
+  display: flex;
+  flex-direction: column;
+  min-height: 1060px;
 }
 
 .pr-doc p {
@@ -58,20 +61,17 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0 170px 1rem 0;
+  padding: 0 0 1rem;
   border-bottom: 3px double var(--ink);
 }
 
-.pr-seal {
-  display: grid;
-  place-items: center;
+.pr-head--first {
+  padding-right: 170px;
+}
+
+.pr-logo {
   flex-shrink: 0;
-  width: 56px;
-  height: 56px;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  color: var(--ink);
 }
 
 .pr-head p {
@@ -149,14 +149,6 @@
   margin: 0;
 }
 
-/* Datos tachados */
-.pr-redact {
-  display: inline-block;
-  height: 1em;
-  vertical-align: -0.1em;
-  background: var(--ink);
-}
-
 /* Entrevistas */
 .pr-doc .pr-interviews {
   list-style: none;
@@ -167,11 +159,6 @@
   padding: 0.6rem 0.75rem;
   border-left: 3px solid var(--rule);
   margin-bottom: 0.6rem;
-}
-
-.pr-interviews li.is-highlight {
-  border-left-color: var(--ink);
-  background: rgba(0, 0, 0, 0.04);
 }
 
 .pr-interviews__who {
@@ -226,15 +213,6 @@
   margin-bottom: 0.4rem;
 }
 
-.pr-footnote {
-  margin: 2.5rem 0 0 !important;
-  text-align: center;
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
 @media (max-width: 640px) {
   .pr-doc {
     padding: 2.5rem 1.25rem 2rem;
@@ -246,12 +224,302 @@
     right: 0.75rem;
     font-size: 0.95rem;
   }
-  .pr-head {
+  .pr-doc {
+    min-height: 0;
+  }
+  .pr-head--first {
     margin-top: 2.5rem;
     padding-right: 0;
   }
+
   .pr-grid,
   .pr-sign {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ── Hojas ─────────────────────────────────────────────────────────────── */
+.pr-page-body {
+  flex: 1;
+}
+
+.pr-page-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.pr-note {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* Navegación entre hojas */
+.pr-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: min(820px, calc(100% - 32px));
+  margin: 2rem auto 0;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.pr-pager ol {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pr-pager button {
+  min-width: 2.4rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #3a3f46;
+  background: transparent;
+  color: #c9ccd1;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pr-pager button:hover:not(:disabled) {
+  border-color: #7fd3e6;
+  color: #7fd3e6;
+}
+
+.pr-pager button.is-active {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.pr-pager button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pr-pager__label {
+  margin: 0.6rem 0 0;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #8a929c;
+}
+
+/* ── Fotografías de evidencia ──────────────────────────────────────────── */
+.pr-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.pr-photo {
+  position: relative;
+  margin: 1.5rem auto;
+  padding: 10px 10px 8px;
+  max-width: 560px;
+  background: #fbfaf6;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.45);
+}
+
+.pr-photos .pr-photo {
+  margin: 1rem 0;
+}
+
+.pr-photo__tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 90px;
+  height: 22px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgba(225, 218, 190, 0.75);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.pr-photo__img,
+.pr-photo__ph {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: saturate(0.75) contrast(1.05);
+}
+
+.pr-photo__ph {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 1px dashed var(--rule);
+  background: #dedcd3;
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-align: center;
+  padding: 1rem;
+}
+
+.pr-photo figcaption {
+  margin-top: 0.5rem;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* ── Ficha de necrodactilia ────────────────────────────────────────────── */
+.pr-prints {
+  margin: 1rem 0 1.25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ink);
+  background: #f4f3ee;
+}
+
+.pr-prints__title {
+  margin: 0 0 0.5rem !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pr-prints__row {
+  display: grid;
+  grid-template-columns: 6.5rem repeat(5, 1fr);
+  gap: 0.4rem;
+  align-items: stretch;
+  margin-bottom: 0.4rem;
+}
+
+.pr-prints__hand {
+  align-self: center;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.pr-prints__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.2rem;
+  border: 1px solid var(--rule);
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Impresión de tinta sin crestas: una mancha ovalada lisa. */
+.pr-prints__blot {
+  width: 34px;
+  height: 46px;
+  border-radius: 50% / 45%;
+  background: radial-gradient(ellipse at 45% 40%, rgba(29, 31, 34, 0.55), rgba(29, 31, 34, 0.2) 70%, transparent 72%);
+}
+
+.pr-prints figcaption {
+  margin-top: 0.4rem;
+  font-size: 12px;
+}
+
+/* ── Fotogramas de cámaras ─────────────────────────────────────────────── */
+.pr-cams {
+  margin: 1rem 0 0.5rem;
+}
+
+.pr-cams__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: #111;
+}
+
+.pr-cams__tile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, #3a3d42, #141518);
+  color: #e8e8e8;
+  font-size: 10px;
+  filter: grayscale(1);
+}
+
+.pr-cams__name,
+.pr-cams__time {
+  position: absolute;
+  left: 6px;
+  letter-spacing: 0.05em;
+}
+
+.pr-cams__name {
+  top: 5px;
+}
+
+.pr-cams__time {
+  bottom: 5px;
+  right: 6px;
+  font-size: 9px;
+}
+
+.pr-cams__nosignal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+
+.pr-cams figcaption {
+  margin-top: 0.5rem;
+  font-size: 12px;
+}
+
+/* Sello con el emblema, sobre las firmas */
+.pr-seal-stamp {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+  color: var(--stamp);
+  opacity: 0.55;
+  rotate: -8deg;
+  mix-blend-mode: multiply;
+  --pm-window: var(--paper);
+}
+
+@media (max-width: 640px) {
+  .pr-photos {
+    grid-template-columns: 1fr;
+  }
+  .pr-cams__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pr-prints__row {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .pr-prints__hand {
+    grid-column: 1 / -1;
+  }
+  .pr-page-foot {
+    flex-direction: column;
+    gap: 0.25rem;
   }
 }
