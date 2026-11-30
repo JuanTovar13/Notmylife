@@ -6,6 +6,8 @@ export default function InteractivePlayer() {
   const [sceneId, setSceneId] = useState<SceneId>(START_SCENE)
   const [ended, setEnded] = useState(false)
   const [missing, setMissing] = useState(false)
+  // Escena donde se tomó la última decisión, para poder volver a ella desde un final.
+  const [lastChoice, setLastChoice] = useState<SceneId | null>(null)
 
   const scene = scenes[sceneId]
   const choices = scene.choices ?? []
@@ -32,6 +34,25 @@ export default function InteractivePlayer() {
     setSceneId(next)
   }
 
+  const choose = (next: SceneId) => {
+    setLastChoice(sceneId)
+    goTo(next)
+  }
+
+  const restart = () => {
+    setLastChoice(null)
+    goTo(START_SCENE)
+  }
+
+  // Volver a la última elección: se muestra directo la pantalla de opciones,
+  // sin repetir el video (queda en pausa en su último cuadro).
+  const backToChoice = () => {
+    if (!lastChoice) return
+    setMissing(false)
+    setEnded(true)
+    setSceneId(lastChoice)
+  }
+
   return (
     <div className="player">
       <video
@@ -41,7 +62,10 @@ export default function InteractivePlayer() {
         controls={!ended}
         playsInline
         preload="auto"
-        autoPlay={sceneId !== START_SCENE}
+        autoPlay={sceneId !== START_SCENE && !ended}
+        onLoadedMetadata={(e) => {
+          if (ended) e.currentTarget.currentTime = e.currentTarget.duration
+        }}
         onEnded={() => setEnded(true)}
         onError={() => setMissing(true)}
       />
@@ -59,14 +83,21 @@ export default function InteractivePlayer() {
       )}
 
       {ended && hasChoices && (
-        <div className="player__overlay">
+        <div
+          className={`player__overlay ${scene.background ? 'has-bg' : ''}`}
+          style={
+            scene.background
+              ? { backgroundImage: `linear-gradient(rgba(5, 8, 12, 0.55), rgba(5, 8, 12, 0.55)), url(${scene.background})` }
+              : undefined
+          }
+        >
           <p className="player__prompt">{scene.prompt}</p>
           <div className="player__choices">
             {choices.map((c) => (
               <button
                 key={c.next}
                 className="player__choice"
-                onClick={() => goTo(c.next)}
+                onClick={() => choose(c.next)}
               >
                 {c.label}
               </button>
@@ -78,9 +109,16 @@ export default function InteractivePlayer() {
       {ended && !hasChoices && (
         <div className="player__overlay">
           <p className="player__prompt">Fin</p>
-          <button className="player__ghost" onClick={() => goTo(START_SCENE)}>
-            Volver a empezar
-          </button>
+          <div className="player__end-actions">
+            {lastChoice && (
+              <button className="player__ghost" onClick={backToChoice}>
+                ↺ Volver a la última elección
+              </button>
+            )}
+            <button className="player__ghost" onClick={restart}>
+              Volver a empezar
+            </button>
+          </div>
         </div>
       )}
     </div>

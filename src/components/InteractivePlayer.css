@@ -124,3 +124,16 @@
     padding: 0.6rem 1rem;
   }
 }
+
+.player__end-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Pantalla de elección con imagen de fondo propia. */
+.player__overlay.has-bg {
+  background-size: cover;
+  background-position: center;
+}

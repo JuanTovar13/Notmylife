@@ -18,9 +18,16 @@ export interface Scene {
   title: string
   prompt?: string
   choices?: Choice[]
+  /** Imagen de fondo de la pantalla de elección (ruta dentro de /public). */
+  background?: string
 }
 
-export type SceneId = 'intro' | 'opcionA' | 'opcionB'
+// Recorridos posibles:
+//   intro ─┬─ A: Acepta tu lugar en el mundo ──────────────► final
+//          └─ B: Lucha por tu identidad ─┬─ C: Ataca a Atlas ─────► final
+//                                        └─ D: Tomar el teléfono ─► final
+
+export type SceneId = 'intro' | 'opcionA' | 'opcionB' | 'opcionC' | 'opcionD'
 
 export const START_SCENE: SceneId = 'intro'
 
@@ -29,17 +36,32 @@ export const scenes: Record<SceneId, Scene> = {
     src: '/videos/intro.mp4',
     title: 'Fragmento 1',
     prompt: '¿Qué hace Mateo?',
+    background: '/images/eleccion-1.png',
     choices: [
-      { label: 'Opción A (placeholder)', next: 'opcionA' },
-      { label: 'Opción B (placeholder)', next: 'opcionB' },
+      { label: 'Acepta tu lugar en el mundo', next: 'opcionA' },
+      { label: 'Lucha por tu identidad', next: 'opcionB' },
     ],
   },
   opcionA: {
     src: '/videos/opcion-a.mp4',
-    title: 'Escena A',
+    title: 'Acepta tu lugar en el mundo',
   },
   opcionB: {
     src: '/videos/opcion-b.mp4',
-    title: 'Escena B',
+    title: 'Lucha por tu identidad',
+    background: '/images/eleccion-2.webp',
+    prompt: '¿Qué hace Mateo?',
+    choices: [
+      { label: 'Ataca a Atlas', next: 'opcionC' },
+      { label: 'Tomar el teléfono', next: 'opcionD' },
+    ],
+  },
+  opcionC: {
+    src: '/videos/opcion-c.mp4',
+    title: 'Ataca a Atlas',
+  },
+  opcionD: {
+    src: '/videos/opcion-d.mp4',
+    title: 'Tomar el teléfono',
   },
 }
