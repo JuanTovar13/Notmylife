@@ -20,6 +20,8 @@ export interface Scene {
   choices?: Choice[]
   /** Imagen de fondo de la pantalla de elección (ruta dentro de /public). */
   background?: string
+  /** Texto que aparece en la pantalla final (solo en escenas sin choices). Una línea por elemento. */
+  endMessage?: string[]
 }
 
 // Recorridos posibles:
@@ -45,6 +47,12 @@ export const scenes: Record<SceneId, Scene> = {
   opcionA: {
     src: '/videos/opcion-a.mp4',
     title: 'Acepta tu lugar en el mundo',
+    endMessage: [
+      'Atlas le dijo que nadie lo extrañaría.',
+      'Mateo le creyó.',
+      'Esa voz mentía.',
+      'Si tú también la escuchas, habla con alguien.',
+    ],
   },
   opcionB: {
     src: '/videos/opcion-b.mp4',
@@ -59,9 +67,22 @@ export const scenes: Record<SceneId, Scene> = {
   opcionC: {
     src: '/videos/opcion-c.mp4',
     title: 'Ataca a Atlas',
+    endMessage: [
+      'Mateo peleó con la fuerza, como Atlas quería.',
+      'Pero peleaba contra un sistema diseñado para no perder nunca.',
+      'A la mañana siguiente, alguien respondió sus mensajes.',
+      '¿Cuántas de tus decisiones de hoy fueron realmente tuyas?',
+    ],
   },
   opcionD: {
     src: '/videos/opcion-d.mp4',
     title: 'Tomar el teléfono',
+    endMessage: [
+      'Mateo no derrotó a Atlas siendo más fuerte.',
+      'Lo derrotó soltando lo que le daba poder.',
+      'Mañana tendrá que responder sus propios mensajes.',
+      'Elegir sus propias palabras, equivocarse, dudar.',
+      'La vida de Mateo empezó esta mañana.',
+    ],
   },
 }

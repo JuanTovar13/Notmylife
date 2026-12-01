@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { scenes, START_SCENE, type SceneId } from '../story'
 import './InteractivePlayer.css'
 
+// Retardo (en segundos) con que aparece la línea i de un mensaje final de n líneas.
+const lineDelay = (i: number, n: number) => i * 1.2 + (i >= n - 1 ? 0.2 : 0)
+
 export default function InteractivePlayer() {
   const [sceneId, setSceneId] = useState<SceneId>(START_SCENE)
   const [ended, setEnded] = useState(false)
@@ -108,8 +111,26 @@ export default function InteractivePlayer() {
 
       {ended && !hasChoices && (
         <div className="player__overlay">
-          <p className="player__prompt">Fin</p>
-          <div className="player__end-actions">
+          {scene.endMessage ? (
+            <div className="player__end-message">
+              {scene.endMessage.map((line, i) => (
+                // Cada línea aparece 1,2 s después de la anterior; la última, con una pausa extra.
+                <p key={line} style={{ animationDelay: `${lineDelay(i, scene.endMessage!.length)}s` }}>
+                  {line}
+                </p>
+              ))}
+            </div>
+          ) : (
+            <p className="player__prompt">Fin</p>
+          )}
+          <div
+            className="player__end-actions"
+            style={
+              scene.endMessage
+                ? { animationDelay: `${lineDelay(scene.endMessage.length, scene.endMessage.length) + 0.6}s` }
+                : undefined
+            }
+          >
             {lastChoice && (
               <button className="player__ghost" onClick={backToChoice}>
                 ↺ Volver a la última elección
